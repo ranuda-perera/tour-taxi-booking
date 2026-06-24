@@ -27,6 +27,7 @@ const Footer = () => {
           <ul className="footer-links">
             <li><Link to="/">Home</Link></li>
             <li><Link to="/">Destinations</Link></li>
+            <li><Link to="/tours">Tours</Link></li>
             <li><Link to="/fleet">Fleet</Link></li>
             <li><Link to="/contact">About Us</Link></li>
           </ul>

@@ -82,6 +82,12 @@ const Header = () => {
             Vehicles
           </Link>
           <Link
+            to="/tours"
+            className={location.pathname === '/tours' ? 'active' : ''}
+          >
+            Tours
+          </Link>
+          <Link
             to="/contact"
             className={location.pathname === '/contact' ? 'active' : ''}
           >
