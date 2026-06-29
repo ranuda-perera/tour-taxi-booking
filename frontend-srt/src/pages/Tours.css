@@ -1,90 +1,253 @@
+.tours-page-main {
+  width: 100%;
+  overflow: hidden;
+}
+
 .tours-hero {
   position: relative;
-  height: 50vh;
+  height: 90vh;
+  min-height: 650px;
   width: 100%;
   display: flex;
   align-items: center;
   justify-content: center;
   overflow: hidden;
-  background-color: var(--color-primary); /* Fallback color */
 }
 
 .tours-hero-bg {
   position: absolute;
   inset: 0;
   z-index: 0;
-  background-image: linear-gradient(135deg, var(--color-primary) 0%, var(--color-primary-container) 100%);
+}
+
+.tours-hero-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
 }
 
 .tours-hero-scrim {
   position: absolute;
   inset: 0;
-  background: radial-gradient(circle at center, rgba(0,0,0,0.2) 0%, rgba(0,0,0,0.6) 100%);
+  /* Dark overlay to ensure contrast for white text */
+  background: linear-gradient(
+    180deg, 
+    rgba(0, 0, 0, 0.5) 0%, 
+    rgba(0, 0, 0, 0.3) 50%, 
+    rgba(0, 0, 0, 0.75) 100__
+  );
+  /* Fallback overlay in case linear gradient syntax has issues */
+  background-color: rgba(0, 0, 0, 0.4);
   z-index: 1;
 }
 
-.tours-hero .hero-title {
-  color: var(--color-on-primary);
-  font-size: 64px;
-  font-weight: 700;
-  margin-bottom: 16px;
+/* Fix syntax issue in scrim: replace double underscores with % */
+.tours-hero-scrim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg, 
+    rgba(0, 0, 0, 0.55) 0%, 
+    rgba(0, 0, 0, 0.25) 50%, 
+    rgba(0, 0, 0, 0.75) 100%
+  );
+  z-index: 1;
 }
 
-.tours-hero .hero-subtitle {
-  font-size: 20px;
-  color: var(--color-on-primary-container);
-  max-width: 600px;
-  margin: 0 auto;
-}
-
-.tours-blank-content {
-  padding: var(--spacing-section-gap-desktop) var(--spacing-margin-desktop);
+.tours-hero-content {
   display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  color: #ffffff;
+  padding-top: 80px; /* Offset for Header */
+}
+
+/* Badge styling */
+.tours-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(255, 255, 255, 0.12);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  padding: 8px 20px;
+  border-radius: 50px;
+  margin-bottom: 32px;
+  animation: fadeInDown 0.8s ease-out;
+}
+
+.badge-star {
+  font-size: 14px;
+}
+
+.badge-text {
+  font-family: var(--font-body);
+  font-size: 13px;
+  font-weight: 600;
+  color: #ffffff;
+  letter-spacing: 0.03em;
+}
+
+/* Title styling */
+.tours-hero .hero-title {
+  font-family: var(--font-body); /* Sans-serif as shown in screenshot */
+  font-size: 72px;
+  font-weight: 800;
+  line-height: 1.15;
+  margin-bottom: 24px;
+  max-width: 1000px;
+  letter-spacing: -0.01em;
+  text-shadow: 0 4px 12px rgba(0, 0, 0, 0.35);
+  animation: fadeInUp 0.8s ease-out 0.2s both;
+}
+
+.text-indian {
+  color: #ffc641; /* Gold/yellow highlighting */
+}
+
+.text-ocean {
+  color: #ff6f00; /* Orange highlighting */
+}
+
+/* Subtitle styling */
+.tours-hero .hero-subtitle {
+  font-family: var(--font-body);
+  font-size: 20px;
+  font-weight: 400;
+  line-height: 1.6;
+  color: rgba(255, 255, 255, 0.9);
+  max-width: 820px;
+  margin: 0 auto 48px;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+  animation: fadeInUp 0.8s ease-out 0.4s both;
+}
+
+/* Actions styling */
+.tours-hero-actions {
+  display: flex;
+  gap: 20px;
   justify-content: center;
   align-items: center;
-  min-height: 35vh;
+  flex-wrap: wrap;
+  animation: fadeInUp 0.8s ease-out 0.6s both;
 }
 
-.blank-message {
-  text-align: center;
-  max-width: 600px;
-  padding: 48px;
-  background-color: var(--color-surface-container-lowest);
-  border-radius: var(--radius-xl);
-  box-shadow: 0 20px 40px -15px rgba(0, 0, 0, 0.05);
-  border: 1px solid var(--color-surface-container-high);
+.tours-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 16px 36px;
+  border-radius: 50px;
+  font-family: var(--font-body);
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  text-transform: none; /* Sentence case/Title case as in screenshot */
+  border: none;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.15);
 }
 
-.blank-message h2 {
+.btn-icon {
+  font-size: 20px !important;
+}
+
+.tours-btn-browse {
+  background: linear-gradient(135deg, #ffc641 0%, #ff7b00 100%);
+  color: #121210;
+}
+
+.tours-btn-browse:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 25px rgba(255, 123, 0, 0.35);
+  filter: brightness(1.05);
+}
+
+.tours-btn-custom {
+  background: rgba(255, 255, 255, 0.08);
+  border: 1.5px solid #ffffff;
+  color: #ffffff;
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+}
+
+.tours-btn-custom:hover {
+  background: #ffffff;
   color: var(--color-primary);
-  margin-bottom: 16px;
-  font-size: 32px;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 25px rgba(255, 255, 255, 0.2);
 }
 
-.blank-message p {
-  color: var(--color-on-surface-variant);
-  font-size: 16px;
-  line-height: 1.7;
+/* Animations declarations */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeInDown {
+  from {
+    opacity: 0;
+    transform: translateY(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Responsive adjustments */
+@media (max-width: 1024px) {
+  .tours-hero .hero-title {
+    font-size: 56px;
+    max-width: 800px;
+  }
+  
+  .tours-hero .hero-subtitle {
+    font-size: 18px;
+    max-width: 700px;
+  }
 }
 
 @media (max-width: 768px) {
   .tours-hero {
-    height: 40vh;
+    height: auto;
+    padding: 140px 0 100px;
+    min-height: auto;
+  }
+  
+  .tours-hero-content {
+    padding-top: 0;
   }
   
   .tours-hero .hero-title {
     font-size: 40px;
+    margin-bottom: 16px;
   }
   
   .tours-hero .hero-subtitle {
     font-size: 16px;
+    margin-bottom: 32px;
   }
   
-  .tours-blank-content {
-    padding: var(--spacing-section-gap-mobile) var(--spacing-margin-mobile);
+  .tours-hero-actions {
+    flex-direction: column;
+    width: 100%;
+    gap: 14px;
+    max-width: 320px;
+    margin: 0 auto;
   }
   
-  .blank-message {
-    padding: 32px 20px;
+  .tours-btn {
+    width: 100%;
+    padding: 14px 28px;
   }
 }
