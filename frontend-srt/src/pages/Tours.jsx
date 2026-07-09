@@ -95,23 +95,19 @@ const Tours = () => {
         <section className="tours-hero">
           <div className="tours-hero-bg">
             <img
-              src="/tours-bg.png"
+              src="/tour-page-bg.jpg"
               alt="Sri Lanka Tours"
-              className="tours-hero-image"
+              className="tour-hero-image"
               onError={(e) => { e.target.src = "https://images.unsplash.com/photo-1552465011-b4e21bf6e79a?auto=format&fit=crop&q=80&w=2000" }}
             />
             <div className="tours-hero-scrim"></div>
           </div>
           <div className="container relative z-10 tours-hero-content">
-            <div className="tours-badge">
-              <span className="material-symbols-outlined badge-star">hotel_class</span>
-              <span className="badge-text">Sri Lanka's Premier Tour Operator</span>
-            </div>
-            
+
             <h1 className="hero-title">
               Discover the Pearl of <span className="text-indian">Indian</span> <span className="text-ocean">Ocean</span>
             </h1>
-            
+
             <p className="hero-subtitle">
               Unforgettable journeys through ancient temples, pristine beaches, wildlife
               sanctuaries, and misty tea plantations with expert local guides
@@ -175,7 +171,7 @@ const Tours = () => {
                     </div>
                     <h3 className="tour-title">{tour.title}</h3>
                     <p className="tour-desc">{tour.description}</p>
-                    
+
                     <div className="tour-highlights">
                       <p className="highlights-title">Key Highlights:</p>
                       <ul>

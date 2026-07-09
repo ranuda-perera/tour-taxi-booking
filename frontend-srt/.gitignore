@@ -26,5 +26,6 @@ dist-ssr
 # Large media files (keep for local development but don't commit)
 *.mp4
 *.png
+*.jpg
 
 
