@@ -30,12 +30,10 @@
   position: absolute;
   inset: 0;
   /* Dark overlay to ensure contrast for white text */
-  background: linear-gradient(
-    180deg, 
-    rgba(0, 0, 0, 0.5) 0%, 
-    rgba(0, 0, 0, 0.3) 50%, 
-    rgba(0, 0, 0, 0.75) 100__
-  );
+  background: linear-gradient(180deg,
+      rgba(0, 0, 0, 0.5) 0%,
+      rgba(0, 0, 0, 0.3) 50%,
+      rgba(0, 0, 0, 0.75) 100__);
   /* Fallback overlay in case linear gradient syntax has issues */
   background-color: rgba(0, 0, 0, 0.4);
   z-index: 1;
@@ -45,12 +43,10 @@
 .tours-hero-scrim {
   position: absolute;
   inset: 0;
-  background: linear-gradient(
-    180deg, 
-    rgba(0, 0, 0, 0.55) 0%, 
-    rgba(0, 0, 0, 0.25) 50%, 
-    rgba(0, 0, 0, 0.75) 100%
-  );
+  background: linear-gradient(180deg,
+      rgba(0, 0, 0, 0.55) 0%,
+      rgba(0, 0, 0, 0.25) 50%,
+      rgba(0, 0, 0, 0.75) 100%);
   z-index: 1;
 }
 
@@ -60,7 +56,8 @@
   align-items: center;
   text-align: center;
   color: #ffffff;
-  padding-top: 80px; /* Offset for Header */
+  padding-top: 80px;
+  /* Offset for Header */
 }
 
 /* Badge styling */
@@ -92,7 +89,7 @@
 
 /* Title styling */
 .tours-hero .hero-title {
-  font-family: var(--font-body); /* Sans-serif as shown in screenshot */
+  font-family: var(--font-body);
   font-size: 72px;
   font-weight: 800;
   line-height: 1.15;
@@ -104,11 +101,13 @@
 }
 
 .text-indian {
-  color: #ffc641; /* Gold/yellow highlighting */
+  color: #ffc641;
+  /* Gold/yellow highlighting */
 }
 
 .text-ocean {
-  color: #ff6f00; /* Orange highlighting */
+  color: #ff6f00;
+  /* Orange highlighting */
 }
 
 /* Subtitle styling */
@@ -146,7 +145,8 @@
   font-weight: 600;
   cursor: pointer;
   transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-  text-transform: none; /* Sentence case/Title case as in screenshot */
+  text-transform: none;
+  /* Sentence case/Title case as in screenshot */
   border: none;
   box-shadow: 0 4px 15px rgba(0, 0, 0, 0.15);
 }
@@ -187,6 +187,7 @@
     opacity: 0;
     transform: translateY(20px);
   }
+
   to {
     opacity: 1;
     transform: translateY(0);
@@ -198,6 +199,7 @@
     opacity: 0;
     transform: translateY(-20px);
   }
+
   to {
     opacity: 1;
     transform: translateY(0);
@@ -210,7 +212,7 @@
     font-size: 56px;
     max-width: 800px;
   }
-  
+
   .tours-hero .hero-subtitle {
     font-size: 18px;
     max-width: 700px;
@@ -223,21 +225,21 @@
     padding: 140px 0 100px;
     min-height: auto;
   }
-  
+
   .tours-hero-content {
     padding-top: 0;
   }
-  
+
   .tours-hero .hero-title {
     font-size: 40px;
     margin-bottom: 16px;
   }
-  
+
   .tours-hero .hero-subtitle {
     font-size: 16px;
     margin-bottom: 32px;
   }
-  
+
   .tours-hero-actions {
     flex-direction: column;
     width: 100%;
@@ -245,7 +247,7 @@
     max-width: 320px;
     margin: 0 auto;
   }
-  
+
   .tours-btn {
     width: 100%;
     padding: 14px 28px;
@@ -321,197 +323,148 @@
 }
 
 .tour-card {
-  background-color: var(--color-surface-container-lowest);
+  position: relative;
   border-radius: var(--radius-xl);
   overflow: hidden;
-  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
-  transition: transform 0.3s ease, box-shadow 0.3s ease;
-  display: flex;
-  flex-direction: column;
+  height: 600px;
+  cursor: pointer;
 }
 
-.tour-card:hover {
-  transform: translateY(-8px);
-  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.1);
-}
-
-.tour-card-header {
-  position: relative;
-  height: 240px;
-}
-
-.tour-image {
+.tour-card .tour-image {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  transition: transform 0.5s ease;
+  display: block;
+  transition: transform 0.6s ease;
 }
 
 .tour-card:hover .tour-image {
-  transform: scale(1.05);
+  transform: scale(1.08);
 }
 
-.tour-category-badge {
+/* Dark transparent overlay */
+.tour-card-overlay {
   position: absolute;
-  top: 16px;
-  left: 16px;
-  background-color: var(--color-secondary-container);
-  color: var(--color-on-secondary-container);
-  padding: 6px 14px;
-  border-radius: 50px;
-  font-size: 13px;
-  font-weight: 700;
-  letter-spacing: 0.03em;
-  text-transform: uppercase;
+  inset: 0;
+  background: linear-gradient(180deg,
+      rgba(0, 0, 0, 0.05) 0%,
+      rgba(0, 0, 0, 0.15) 40%,
+      rgba(0, 0, 0, 0.7) 100%);
+  transition: background 0.5s ease;
+  z-index: 1;
 }
 
-.tour-card-body {
-  padding: 24px;
-  flex-grow: 1;
+.tour-card:hover .tour-card-overlay {
+  background: linear-gradient(180deg,
+      rgba(0, 0, 0, 0.2) 0%,
+      rgba(0, 0, 0, 0.4) 40%,
+      rgba(0, 0, 0, 0.85) 100%);
 }
 
-.tour-meta {
+/* Card content - positioned at bottom */
+.tour-card-content {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  padding: 32px 28px;
+  z-index: 2;
   display: flex;
-  justify-content: space-between;
-  align-items: center;
-  margin-bottom: 12px;
-  font-size: 14px;
-  color: var(--color-on-surface-variant);
+  flex-direction: column;
+  justify-content: flex-end;
 }
 
-.tour-rating {
-  display: flex;
-  align-items: center;
-  gap: 4px;
-}
-
-.star-icon {
-  color: #ffc641;
-  font-size: 18px !important;
-}
-
-.rating-val {
-  font-weight: 700;
-  color: var(--color-on-surface);
-}
-
-.tour-duration {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  font-weight: 600;
-}
-
-.duration-icon {
-  font-size: 18px !important;
-  color: var(--color-primary);
-}
-
-.tour-title {
+/* Title - always visible */
+.tour-card .tour-title {
   font-family: var(--font-display);
-  font-size: 24px;
-  color: var(--color-on-surface);
-  margin-bottom: 12px;
-  line-height: 1.3;
-}
-
-.tour-desc {
-  font-size: 15px;
-  color: var(--color-on-surface-variant);
-  line-height: 1.6;
-  margin-bottom: 20px;
-}
-
-.tour-highlights .highlights-title {
+  font-size: 26px;
   font-weight: 700;
-  font-size: 14px;
-  margin-bottom: 12px;
-  color: var(--color-on-surface);
-}
-
-.tour-highlights ul {
-  list-style: none;
-  padding: 0;
+  color: #ffffff;
   margin: 0;
+  line-height: 1.3;
+  transition: transform 0.4s ease;
 }
 
-.tour-highlights li {
+.tour-card:hover .tour-title {
+  transform: translateY(-8px);
+}
+
+/* Hover details - hidden by default */
+.tour-hover-details {
+  max-height: 0;
+  opacity: 0;
+  overflow: hidden;
+  transition: max-height 0.5s cubic-bezier(0.4, 0, 0.2, 1),
+    opacity 0.4s ease 0.1s;
+}
+
+.tour-card:hover .tour-hover-details {
+  max-height: 200px;
+  opacity: 1;
+}
+
+/* Duration */
+.tour-hover-details .tour-duration {
   display: flex;
   align-items: center;
   gap: 8px;
+  color: rgba(255, 255, 255, 0.85);
   font-size: 14px;
-  color: var(--color-on-surface-variant);
-  margin-bottom: 8px;
+  font-weight: 600;
+  margin-top: 12px;
+  margin-bottom: 10px;
 }
 
-.check-icon {
-  color: var(--color-primary);
+.tour-hover-details .tour-duration .material-symbols-outlined {
   font-size: 18px !important;
+  color: var(--color-secondary-container);
 }
 
-.tour-card-footer {
-  padding: 20px 24px;
-  border-top: 1px solid var(--color-surface-container-high);
-  display: flex;
-  justify-content: space-between;
+/* Description */
+.tour-hover-details .tour-desc {
+  color: rgba(255, 255, 255, 0.75);
+  font-size: 14px;
+  line-height: 1.6;
+  margin-bottom: 16px;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/* View More button */
+.tour-view-more {
+  display: inline-flex;
   align-items: center;
-  background-color: var(--color-surface-container-lowest);
-}
-
-.tour-price-wrap {
-  display: flex;
-  flex-direction: column;
-}
-
-.price-label {
-  font-size: 12px;
-  color: var(--color-on-surface-variant);
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
-  font-weight: 600;
-}
-
-.tour-price {
-  font-size: 24px;
-  font-weight: 800;
-  color: var(--color-primary);
-  font-family: var(--font-display);
-}
-
-.tour-card-actions {
-  display: flex;
-  gap: 12px;
-}
-
-.tour-btn-outline {
-  padding: 10px 20px;
+  gap: 8px;
+  padding: 10px 24px;
   border-radius: 50px;
-  border: 1px solid var(--color-primary);
-  color: var(--color-primary);
-  font-weight: 600;
+  background: rgba(255, 255, 255, 0.15);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  color: #ffffff;
+  font-family: var(--font-body);
   font-size: 14px;
-  transition: all 0.3s ease;
-}
-
-.tour-btn-outline:hover {
-  background-color: var(--color-surface-container-high);
-}
-
-.tour-btn-primary {
-  padding: 10px 20px;
-  border-radius: 50px;
-  background-color: var(--color-primary);
-  color: var(--color-on-primary);
   font-weight: 600;
-  font-size: 14px;
+  cursor: pointer;
   transition: all 0.3s ease;
+  width: fit-content;
 }
 
-.tour-btn-primary:hover {
-  background-color: var(--color-primary-container);
-  color: var(--color-on-primary-container);
-  transform: translateY(-2px);
-  box-shadow: 0 4px 12px rgba(15, 82, 56, 0.2);
+.tour-view-more:hover {
+  background: rgba(255, 255, 255, 0.25);
+  border-color: rgba(255, 255, 255, 0.5);
+  transform: translateX(4px);
+}
+
+.tour-view-more .material-symbols-outlined {
+  font-size: 18px !important;
+  transition: transform 0.3s ease;
+}
+
+.tour-view-more:hover .material-symbols-outlined {
+  transform: translateX(4px);
 }
 
 /* FEATURES SECTION */
@@ -572,13 +525,12 @@
   .tours-packages-section {
     padding: var(--spacing-section-gap-mobile) 0;
   }
-  
+
   .tours-grid {
     grid-template-columns: 1fr;
   }
-  
+
   .section-title {
     font-size: 32px;
   }
 }
-

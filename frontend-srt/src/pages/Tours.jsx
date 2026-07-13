@@ -14,7 +14,7 @@ const sampleTours = [
     description: "Explore the ancient kingdoms, sacred temples, and rich history of Sri Lanka's cultural triangle.",
     highlights: ["Sigiriya Rock Fortress", "Temple of the Tooth", "Dambulla Cave Temple"],
     price: "$650",
-    image: "https://images.unsplash.com/photo-1588598198321-97368d4076e3?auto=format&fit=crop&q=80&w=800",
+    image: "tour-photos/culture.jpg",
   },
   {
     id: 2,
@@ -26,7 +26,7 @@ const sampleTours = [
     description: "Get up close with elephants, leopards, and exotic birds in the pristine national parks.",
     highlights: ["Yala National Park", "Udawalawe Safari", "Turtle Hatchery"],
     price: "$520",
-    image: "https://images.unsplash.com/photo-1544648710-d8be47c5d9bd?auto=format&fit=crop&q=80&w=800",
+    image: "tour-photos/wildlife.jpg",
   },
   {
     id: 3,
@@ -38,7 +38,7 @@ const sampleTours = [
     description: "Relax on golden sands, surf the waves, and enjoy the tropical coastal vibe.",
     highlights: ["Mirissa Whale Watching", "Unawatuna Beach", "Galle Fort"],
     price: "$480",
-    image: "https://images.unsplash.com/photo-1596815064285-45ed8a9c0463?auto=format&fit=crop&q=80&w=800",
+    image: "tour-photos/beach.jpg",
   },
   {
     id: 4,
@@ -50,7 +50,7 @@ const sampleTours = [
     description: "Travel through misty mountains, endless tea estates, and cascading waterfalls.",
     highlights: ["Ella Train Ride", "Nine Arch Bridge", "Nuwara Eliya"],
     price: "$390",
-    image: "https://images.unsplash.com/photo-1605347065968-3e4b785d0e74?auto=format&fit=crop&q=80&w=800",
+    image: "tour-photos/hill-country.jpg",
   },
   {
     id: 5,
@@ -62,7 +62,7 @@ const sampleTours = [
     description: "The complete island experience covering culture, wildlife, beaches, and hills.",
     highlights: ["Cultural Triangle", "Hill Country", "Southern Beaches"],
     price: "$1,250",
-    image: "https://images.unsplash.com/photo-1620608552917-8faec481f964?auto=format&fit=crop&q=80&w=800",
+    image: "tour-photos/ultimate.jpg",
   },
   {
     id: 6,
@@ -153,45 +153,20 @@ const Tours = () => {
             <div className="tours-grid">
               {filteredTours.map((tour) => (
                 <div key={tour.id} className="tour-card">
-                  <div className="tour-card-header">
-                    <img src={tour.image} alt={tour.title} className="tour-image" />
-                    <div className="tour-category-badge">{tour.category}</div>
-                  </div>
-                  <div className="tour-card-body">
-                    <div className="tour-meta">
-                      <div className="tour-rating">
-                        <span className="material-symbols-outlined star-icon">star</span>
-                        <span className="rating-val">{tour.rating}</span>
-                        <span className="reviews-count">({tour.reviews} reviews)</span>
-                      </div>
+                  <img src={tour.image} alt={tour.title} className="tour-image" />
+                  <div className="tour-card-overlay"></div>
+                  <div className="tour-card-content">
+                    <h3 className="tour-title">{tour.title}</h3>
+                    <div className="tour-hover-details">
                       <div className="tour-duration">
-                        <span className="material-symbols-outlined duration-icon">schedule</span>
+                        <span className="material-symbols-outlined">schedule</span>
                         {tour.duration}
                       </div>
-                    </div>
-                    <h3 className="tour-title">{tour.title}</h3>
-                    <p className="tour-desc">{tour.description}</p>
-
-                    <div className="tour-highlights">
-                      <p className="highlights-title">Key Highlights:</p>
-                      <ul>
-                        {tour.highlights.map((highlight, index) => (
-                          <li key={index}>
-                            <span className="material-symbols-outlined check-icon">check_circle</span>
-                            {highlight}
-                          </li>
-                        ))}
-                      </ul>
-                    </div>
-                  </div>
-                  <div className="tour-card-footer">
-                    <div className="tour-price-wrap">
-                      <span className="price-label">Starting from</span>
-                      <span className="tour-price">{tour.price}</span>
-                    </div>
-                    <div className="tour-card-actions">
-                      <button className="tour-btn-outline">Details</button>
-                      <button className="tour-btn-primary">Book Now</button>
+                      <p className="tour-desc">{tour.description}</p>
+                      <button className="tour-view-more">
+                        View More
+                        <span className="material-symbols-outlined">arrow_forward</span>
+                      </button>
                     </div>
                   </div>
                 </div>
